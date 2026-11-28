@@ -1,7 +1,8 @@
 {
   "project_name": "python3-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name |lower|replace('-', '_')|replace(' ', '_') }}",
-  "author": "Jared Cook",
+  "company": null,
+  "author": "Jared W. Cook",
   "email": "jcook3701+github@gmail.com",
   "version": "0.1.0",
   "timezone": [
@@ -50,11 +51,11 @@
   "ga_tracking": "G-C7PWLWSHB9",
   "github_org": null,
   "github_username": "jcook3701",
-  "github_io": "https://{{ cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
+  "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
   "twitter_username": "",
   "linkedin_usercode": "jared-cook-b3585a114",
   "buymeacoffee_username": "jcook3701",
-  "repo_url": "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+  "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
   "theme": [
     "just-the-docs/just-the-docs@v0.11.0",
     "pmarsceill/just-the-docs",
@@ -75,7 +76,11 @@
   "_default_branch": "master",
   "_is_sub_template": false,
   "_copy_without_render": [
-    ".github/workflows/*"
+    ".github/workflows/jekyll-gh-pages.yml",
+    ".github/workflows/ruff-lint.yml",
+    ".github/workflows/test.yml",
+    ".github/workflows/typecheck.yml",
+    ".github/workflows/yaml-lint.yml"
   ],
   "_jinja2_env_vars": {
     "lstrip_blocks": true,
