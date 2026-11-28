@@ -4,6 +4,17 @@
 
 ## [unreleased]
 
+### 🐛 Fixed
+
+- *(upgrader)* Configuration settings.
+- *(updater)* Added configuration file that should be created for cookiecutter_project_upgrader.
+
+### 🧪 Tests
+
+- Tests-fixes
+- Tests-fix
+- Tests-fix
+
 ### ⚙️  Miscellaneous
 
 - Initial commit
@@ -108,13 +119,3 @@ Feat 002 (#10)
 - Update template
 - Update template
 - Merge branch 'cookiecutter-template' into feat-003
-
-### 🐛 Fixed
-
-- *(upgrader)* Configuration settings.
-
-### 🧪 Tests
-
-- Tests-fixes
-- Tests-fix
-- Tests-fix
