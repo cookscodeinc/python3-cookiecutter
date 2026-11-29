@@ -6,7 +6,7 @@ parent: Tutorials
 ---
 ## Install Python3 and Python Virtual Environment
 
-Either install python 3.10 or 3.11. Below example is to install python 3.11, however, to install and utilize python 3.10 just replace '11' with '10' in each instance below.  
+Python 3.11 is the minimum supported version. The examples below use Python 3.11.
 
 ```shell
 $ sudo apt install python3.11 python3.11-dev python3.11-venv

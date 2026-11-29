@@ -35,8 +35,7 @@
   "copyright": "Copyright (c) {{ cookiecutter.__year_range }}, {{ cookiecutter.author }}",
   "description": "Description of Python3 project.",
   "python_version": [
-    "3.11",
-    "3.10"
+    "3.11"
   ],
   "__python": {
     "package_name": "{{ cookiecutter.project_slug }}",
