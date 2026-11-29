@@ -7,7 +7,7 @@ parent: "Setup Guide"
 
 ## python3-cookiecutter Requirements
 
-1. Python 3.11  
+1. Python 3.11 or newer
     ```shell
     $ sudo apt install python3.11 python3.11-dev python3.11-venv
     ```

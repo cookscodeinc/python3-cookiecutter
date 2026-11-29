@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.11-slim
+FROM python:{{ cookiecutter.python_version }}-slim
 
 # Set environment variables
 ENV PYTHONUNBUFFERED=1 \
@@ -28,4 +28,4 @@ RUN pip install -e .[dev]
 # RUN make test
 
 # Default command: run your project’s entry module
-CMD ["python", "-m", "{{ cookiecutter.project_slug }}.{{ cookiecutter.project_slug }}"]
+CMD ["python", "-m", "{{ cookiecutter.project_slug }}"]

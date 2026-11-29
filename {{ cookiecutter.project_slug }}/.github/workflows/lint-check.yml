@@ -1,0 +1,31 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+	cookiecutter.license,
+	cookiecutter.author,
+	cookiecutter.project_slug,
+	file_name='lint-check.yml',
+	comment_style='hash') -}}
+---
+name: lint-check
+
+on: [push, pull_request]
+
+jobs:
+  lint-check:
+    name: Lint Check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "{{ cookiecutter.python_version }}"
+
+      - name: Install Project Dependencies
+        run: |
+          make python-install
+
+      - name: Run project lint checks
+        run: make lint-check
