@@ -15,6 +15,7 @@
 - *(upgrader)* Configuration settings.
 - *(updater)* Added configuration file that should be created for cookiecutter_project_upgrader.
 - Standardize Python runtime and README generation
+- Preserve branch protections with dedicated CLA storage
 
 ### 🧪 Tests
 
