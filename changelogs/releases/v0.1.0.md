@@ -8,6 +8,7 @@
 
 - Standardize CLA, changelog automation, and Dependabot
 - Reconcile Python project registry and documentation
+- Migrate repository configuration to cookscodeinc
 
 ### 🐛 Fixed
 
@@ -128,3 +129,6 @@ Feat 002 (#10)
 - Merge pull request #12 from jcook3701/feat-003
 
 Feat 003
+- Merge pull request #14 from cookscodeinc/feat-004
+
+feat: migrate repository configuration to cookscodeinc
