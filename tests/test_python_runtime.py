@@ -30,7 +30,7 @@ def test_generated_python_project(
                 "github_org": "example-org",
                 "version": "2.1.0",
                 "contribution_model": "CLA" if docs else "DCO",
-                "python_version": "3.11" if docs else "3.10",
+                "python_version": "3.11",
                 "add_github_docs": docs,
                 "add_sphinx_docs": docs,
             },
@@ -40,6 +40,7 @@ def test_generated_python_project(
     config = tomllib.loads((project / "pyproject.toml").read_text())
     assert config["project"]["description"] == 'A "quoted" Python project'
     assert config["project"]["version"] == "2.1.0"
+    assert config["project"]["requires-python"] == ">=3.11"
     assert config["project"]["license-files"] == ["LICENSE.md"]
     assert config["project"]["scripts"]["example_tool"] == "example_tool.cli.main:app"
     assert (
@@ -51,7 +52,7 @@ def test_generated_python_project(
     assert (project / "src/example_tool/__main__.py").exists()
     docker = (project / "Dockerfile").read_text()
     assert 'CMD ["python", "-m", "example_tool"]' in docker
-    assert f'FROM python:{"3.11" if docs else "3.10"}-slim' in docker
+    assert "FROM python:3.11-slim" in docker
     makefile = (project / "Makefile").read_text()
     assert "install: python-install" in makefile
     assert "jinja2-lint-check: jinja-lint-check" in makefile
@@ -82,3 +83,17 @@ def test_generated_python_project(
     )
     assert "-m example_tool --version" in result.stdout
     assert "overriding recipe" not in result.stderr
+
+
+def test_unsupported_python_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Reject the obsolete Python 3.10 choice before generation."""
+    monkeypatch.setenv("CI", "true")
+    with pytest.raises(ValueError, match=r"3\.10"):
+        cookiecutter(
+            str(ROOT),
+            no_input=True,
+            output_dir=str(tmp_path),
+            extra_context={"python_version": "3.10"},
+        )

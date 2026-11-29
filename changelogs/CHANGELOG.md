@@ -7,6 +7,7 @@
 ### 🚀 Added
 
 - Standardize CLA, changelog automation, and Dependabot
+- Reconcile Python project registry and documentation
 
 ### 🐛 Fixed
 
