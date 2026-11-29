@@ -1,0 +1,33 @@
+{% import '.cookiecutter_includes/license/__init__.j2' as license_macros with context %}
+{{- license_macros.license_header.create(
+	cookiecutter.license,
+	cookiecutter.author,
+	cookiecutter.project_slug,
+	file_name='tests.yml',
+	comment_style='hash') -}}
+---
+name: Code Tests
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    name: Code Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "{{ cookiecutter.python_version }}"
+
+      - name: Install pytest
+        run: |
+          make python-install
+
+      - name: Run tests
+        run: |
+            make test

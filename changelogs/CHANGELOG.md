@@ -4,6 +4,10 @@
 
 ## [unreleased]
 
+### 🚀 Added
+
+- Standardize CLA, changelog automation, and Dependabot
+
 ### 🐛 Fixed
 
 - *(upgrader)* Configuration settings.
