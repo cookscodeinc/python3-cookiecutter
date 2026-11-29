@@ -13,6 +13,7 @@
 
 - *(upgrader)* Configuration settings.
 - *(updater)* Added configuration file that should be created for cookiecutter_project_upgrader.
+- Standardize Python runtime and README generation
 
 ### 🧪 Tests
 
@@ -124,3 +125,6 @@ Feat 002 (#10)
 - Update template
 - Update template
 - Merge branch 'cookiecutter-template' into feat-003
+- Merge pull request #12 from jcook3701/feat-003
+
+Feat 003
