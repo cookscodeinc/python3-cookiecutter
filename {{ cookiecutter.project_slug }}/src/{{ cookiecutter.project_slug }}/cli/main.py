@@ -7,11 +7,11 @@
   comment_style='hash') -}}
 
 import typer
+from nutrimatic.models import CLIConfig
 
 from .options import verbose_mode, version_mode
 
-
-app = typer.Typer(help="{{ cookiecutter.project_slug }}: {{ cookiecutter.description }}")
+app = typer.Typer(help={{ (cookiecutter.project_slug ~ ": " ~ cookiecutter.description) | tojson }})
 
 
 @app.callback(invoke_without_command=True)
@@ -21,10 +21,11 @@ def main(
         False, "--verbose", "-v", help="Enable verbose logging."
     ),
     version: bool = typer.Option(
-        None,
+        False,
         "--version",
         "-V",
         callback=version_mode,
+        is_eager=True,
         help="Show the {{ cookiecutter.project_slug }} version.",
     ),
 ) -> None:
@@ -32,7 +33,9 @@ def main(
     Main CLI entrypoint for {{ cookiecutter.project_slug }} Cookiecutter utilities:
     Initialize configuration and logging for all subcommands.
     """
-    # Ensure config exists and load it
+    # Load configuration only for actual command execution.
+    from nutrimatic.core.config import ensure_config  # noqa: PLC0415
+
     cfg: CLIConfig = ensure_config()
 
     # Attach shared objects to context
