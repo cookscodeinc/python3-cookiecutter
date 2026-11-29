@@ -4,6 +4,22 @@
 
 ## [unreleased]
 
+### 🚀 Added
+
+- Standardize CLA, changelog automation, and Dependabot
+- Reconcile Python project registry and documentation
+
+### 🐛 Fixed
+
+- *(upgrader)* Configuration settings.
+- *(updater)* Added configuration file that should be created for cookiecutter_project_upgrader.
+
+### 🧪 Tests
+
+- Tests-fixes
+- Tests-fix
+- Tests-fix
+
 ### ⚙️  Miscellaneous
 
 - Initial commit
@@ -88,26 +104,23 @@ Develop
 * fix(upgrader): fixed the upgrader configuration file.
 
 * fix(tests): fix to correct test to work for python template.  Need to come up with a way to correct this in cookiecutter-cookiecutter in the future.
+- Feat 002 (#10)
+
+* feat(upgrade): Settings update for cookiecutter_project_upgrader files.
+
+* fix(lint): Linting fixes for license header.
+
+* feat(docs): Readme updates.
+
+* feat(docs): Updates to community health files for python templates.
+
+* fix(tests): Fix for python cookiecutter hooks tests.
+- Merge pull request #11 from jcook3701/develop
+
+Feat 002 (#10)
 - Update template
 - Update template
 - Update template
 - Update template
-- Merge branch 'cookiecutter-template' into feat-002
-
-### 🐛 Fixed
-
-- *(lint)* Linting fixes for license header.
-
-### 🚀 Added
-
-- *(upgrade)* Settings update for cookiecutter_project_upgrader files.
-- *(docs)* Readme updates.
-- *(docs)* Readme updates.
-- *(docs)* Readme updates.
-- *(docs)* Updates to community health files for python templates.
-
-### 🧪 Tests
-
-- Tests-fixes
-- Tests-fix
-- Tests-fix
+- Update template
+- Merge branch 'cookiecutter-template' into feat-003
