@@ -8,12 +8,14 @@
 
 - Standardize CLA, changelog automation, and Dependabot
 - Reconcile Python project registry and documentation
+- Migrate repository configuration to cookscodeinc
 
 ### 🐛 Fixed
 
 - *(upgrader)* Configuration settings.
 - *(updater)* Added configuration file that should be created for cookiecutter_project_upgrader.
 - Standardize Python runtime and README generation
+- Preserve branch protections with dedicated CLA storage
 
 ### 🧪 Tests
 
@@ -128,3 +130,6 @@ Feat 002 (#10)
 - Merge pull request #12 from jcook3701/feat-003
 
 Feat 003
+- Merge pull request #14 from cookscodeinc/feat-004
+
+feat: migrate repository configuration to cookscodeinc
