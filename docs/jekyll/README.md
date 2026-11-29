@@ -11,9 +11,9 @@
 **Utilizes:**  
 The **{{ site.title }}** depends on the following repositories for its documentation and sub-features.  
 
-* [cookiecutter-cookiecutter](https://github.com/jcook3701/cookiecutter-cookiecutter) is the the parent repository for {{ site.title }}.  Updates from ```cookiecutter_project_upgrader``` are pulled from this repository.
-* [Github docs](https://github.com/jcook3701/github-docs-cookiecutter) cookiecutter template generation for Github Pages (Jekyll).
-* [Sphinx docs](https://github.com/jcook3701/sphinx-cookiecutter) cookiecutter template generation for Python Sphinx Documentation.
+* [cookiecutter-cookiecutter](https://github.com/cookscodeinc/cookiecutter-cookiecutter) is the the parent repository for {{ site.title }}.  Updates from ```cookiecutter_project_upgrader``` are pulled from this repository.
+* [Github docs](https://github.com/cookscodeinc/github-docs-cookiecutter) cookiecutter template generation for Github Pages (Jekyll).
+* [Sphinx docs](https://github.com/cookscodeinc/sphinx-cookiecutter) cookiecutter template generation for Python Sphinx Documentation.
 * [Nutri-Matic](https://github.com/jcook3701/nutri-matic) cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 
 **Maintains:**  
@@ -25,13 +25,13 @@ The **{{ site.title }}** is used to maintain the build and ci/cd structure for t
 
 🛠️ **CI/CD Check List:**
 
-* ![dependency-check](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/dependency-check.yml/badge.svg)
-* ![format-check](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/format-check.yml/badge.svg)
-* ![lint-check](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/lint-check.yml/badge.svg)
-* ![security-audit](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/security-audit.yml/badge.svg)
-* ![spellcheck](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/spellcheck.yml/badge.svg)
-* ![tests](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/tests.yml/badge.svg)
-* ![typecheck](https://github.com/jcook3701/python3-cookiecutter/actions/workflows/typecheck.yml/badge.svg)
+* ![dependency-check](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/dependency-check.yml/badge.svg)
+* ![format-check](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/format-check.yml/badge.svg)
+* ![lint-check](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/lint-check.yml/badge.svg)
+* ![security-audit](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/security-audit.yml/badge.svg)
+* ![spellcheck](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/spellcheck.yml/badge.svg)
+* ![tests](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/tests.yml/badge.svg)
+* ![typecheck](https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/typecheck.yml/badge.svg)
 
 ***
 
@@ -45,7 +45,7 @@ The **{{ site.title }}** is used to maintain the build and ci/cd structure for t
 1. Pull Project with cookiecutter command:  
 
 ``` shell
-$ cookiecutter git@github.com:jcook3701/python3-cookiecutter.git \
+$ cookiecutter git@github.com:cookscodeinc/python3-cookiecutter.git \
 	--no-input \
 	project_name="test-project"  
 ```
@@ -55,7 +55,7 @@ $ cookiecutter git@github.com:jcook3701/python3-cookiecutter.git \
 1. Pull code from development branch while testing updates.  
 
 ``` shell
-$ cookiecutter git@github.com:jcook3701/python3-cookiecutter.git \
+$ cookiecutter git@github.com:cookscodeinc/python3-cookiecutter.git \
 	  --checkout develop \
 	  --no-input \
 	  project_name="test-project"

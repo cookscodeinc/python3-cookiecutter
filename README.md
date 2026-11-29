@@ -1,6 +1,6 @@
 <!--
   Auto-generated file. Do not edit directly.
-  Edit /home/jcook/Documents/git_repo/python3-cookiecutter/docs/jekyll/README.md instead.
+  Edit /home/jcook/Documents/git_repo/cookscodeinc/python3-cookiecutter/docs/jekyll/README.md instead.
   Run ```make readme``` to regenerate this file
 -->
 <h1 id="python3-cookiecutter">python3-cookiecutter</h1>
@@ -17,9 +17,9 @@
 The <strong>python3-cookiecutter</strong> depends on the following repositories for its documentation and sub-features.</p>
 
 <ul>
-  <li><a href="https://github.com/jcook3701/cookiecutter-cookiecutter">cookiecutter-cookiecutter</a> is the the parent repository for python3-cookiecutter.  Updates from <code class="language-plaintext highlighter-rouge">cookiecutter_project_upgrader</code> are pulled from this repository.</li>
-  <li><a href="https://github.com/jcook3701/github-docs-cookiecutter">Github docs</a> cookiecutter template generation for Github Pages (Jekyll).</li>
-  <li><a href="https://github.com/jcook3701/sphinx-cookiecutter">Sphinx docs</a> cookiecutter template generation for Python Sphinx Documentation.</li>
+  <li><a href="https://github.com/cookscodeinc/cookiecutter-cookiecutter">cookiecutter-cookiecutter</a> is the the parent repository for python3-cookiecutter.  Updates from <code class="language-plaintext highlighter-rouge">cookiecutter_project_upgrader</code> are pulled from this repository.</li>
+  <li><a href="https://github.com/cookscodeinc/github-docs-cookiecutter">Github docs</a> cookiecutter template generation for Github Pages (Jekyll).</li>
+  <li><a href="https://github.com/cookscodeinc/sphinx-cookiecutter">Sphinx docs</a> cookiecutter template generation for Python Sphinx Documentation.</li>
   <li><a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</li>
 </ul>
 
@@ -35,13 +35,13 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
 <p>🛠️ <strong>CI/CD Check List:</strong></p>
 
 <ul>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/dependency-check.yml/badge.svg" alt="dependency-check" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/format-check.yml/badge.svg" alt="format-check" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/lint-check.yml/badge.svg" alt="lint-check" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/security-audit.yml/badge.svg" alt="security-audit" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/spellcheck.yml/badge.svg" alt="spellcheck" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/tests.yml/badge.svg" alt="tests" /></li>
-  <li><img src="https://github.com/jcook3701/python3-cookiecutter/actions/workflows/typecheck.yml/badge.svg" alt="typecheck" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/dependency-check.yml/badge.svg" alt="dependency-check" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/format-check.yml/badge.svg" alt="format-check" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/lint-check.yml/badge.svg" alt="lint-check" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/security-audit.yml/badge.svg" alt="security-audit" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/spellcheck.yml/badge.svg" alt="spellcheck" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/tests.yml/badge.svg" alt="tests" /></li>
+  <li><img src="https://github.com/cookscodeinc/python3-cookiecutter/actions/workflows/typecheck.yml/badge.svg" alt="typecheck" /></li>
 </ul>
 
 <hr />
@@ -57,7 +57,7 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
   <li>Pull Project with cookiecutter command:</li>
 </ol>
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cookiecutter git@github.com:jcook3701/python3-cookiecutter.git <span class="se">\</span>
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cookiecutter git@github.com:cookscodeinc/python3-cookiecutter.git <span class="se">\</span>
 	<span class="nt">--no-input</span> <span class="se">\</span>
 	<span class="nv">project_name</span><span class="o">=</span><span class="s2">"test-project"</span>  
 </code></pre></div></div>
@@ -68,7 +68,7 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
   <li>Pull code from development branch while testing updates.</li>
 </ol>
 
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cookiecutter git@github.com:jcook3701/python3-cookiecutter.git <span class="se">\</span>
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cookiecutter git@github.com:cookscodeinc/python3-cookiecutter.git <span class="se">\</span>
 	  <span class="nt">--checkout</span> develop <span class="se">\</span>
 	  <span class="nt">--no-input</span> <span class="se">\</span>
 	  <span class="nv">project_name</span><span class="o">=</span><span class="s2">"test-project"</span>
@@ -82,21 +82,21 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
 <h2 id="-getting-started">🌱 Getting Started</h2>
 
 <ul>
-  <li><a href="https://jcook3701.github.io/python3-cookiecutter/manual/setup-guide/requirements">Requirements</a></li>
-  <li><a href="https://jcook3701.github.io/python3-cookiecutter/manual/introduction/installation-guide">Installation guide</a></li>
+  <li><a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/setup-guide/requirements">Requirements</a></li>
+  <li><a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/introduction/installation-guide">Installation guide</a></li>
 </ul>
 
 <h2 id="-documentation">📚 Documentation</h2>
 
-<p>The python3-cookiecutter documentation is available at <a href="https://jcook3701.github.io/python3-cookiecutter">docs</a>.</p>
+<p>The python3-cookiecutter documentation is available at <a href="https://cookscodeinc.github.io/python3-cookiecutter">docs</a>.</p>
 
 <h2 id="-contributing">🤝 Contributing</h2>
 
 <p>If you’re interested in contributing to the python3-cookiecutter project:</p>
 <ul>
-  <li>Start by reading the <a href="https://jcook3701.github.io/python3-cookiecutter/manual/developer-resources/contribute">contributing guide</a>.</li>
-  <li>Learn how to setup your local environment, in our <a href="https://jcook3701.github.io/python3-cookiecutter/manual/contribute/developer-guide">developer guide</a>.</li>
-  <li>Look through our <a href="https://jcook3701.github.io/python3-cookiecutter/manual/contribute/style-guides/index">style guide</a>.</li>
+  <li>Start by reading the <a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/developer-resources/contribute">contributing guide</a>.</li>
+  <li>Learn how to setup your local environment, in our <a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/contribute/developer-guide">developer guide</a>.</li>
+  <li>Look through our <a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/contribute/style-guides/index">style guide</a>.</li>
 </ul>
 
 <hr />
@@ -112,7 +112,7 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
 <p>Copyright (c) 2025-2026, Jared W. Cook</p>
 
 <p>This project is licensed under the <strong>AGPL-3.0-or-later License</strong>.<br />
-See the <a href="https://github.com/jcook3701/python3-cookiecutter/blob/master/LICENSE.md">LICENSE</a> file for the full license text.</p>
+See the <a href="https://github.com/cookscodeinc/python3-cookiecutter/blob/main/LICENSE.md">LICENSE</a> file for the full license text.</p>
 
 <p>SPDX-License-Identifier: AGPL-3.0-or-later</p>
 
