@@ -6,7 +6,6 @@
   file_name='verbose.py',
   comment_style='hash') -}}
 
-from dataclasses import replace
 from typing import Any
 
 from nutrimatic.core.logger import setup_logging
@@ -20,10 +19,9 @@ def verbose_mode(cfg: CLIConfig, verbose: bool) -> Any:
     Override verbosity if CLI flag provided
     """
     if verbose:
-        cfg = replace(cfg, verbose=True)
+        cfg = cfg.model_copy(update={"verbose": True})
     logger = setup_logging(cfg)
 
-    logger.debug("Verbose mode enabled.")
-    logger.debug(f"Loaded configuration: {cfg}")
+    logger.debug("Verbose logging configured.")
 
     return {"cfg": cfg, "logger": logger}

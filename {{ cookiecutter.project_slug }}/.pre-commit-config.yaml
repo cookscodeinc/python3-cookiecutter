@@ -40,6 +40,7 @@ repos:
         exclude: '{{ cookiecutter.project_slug }}/.*'
         {% endraw %}
 
+{% if cookiecutter.changelog == 'git-cliff' %}
   - repo: local
     hooks:
       - id: generate-changelog
@@ -50,6 +51,8 @@ repos:
         always_run: true
         pass_filenames: false
 
+{% endif %}
+{% if cookiecutter.add_github_docs or cookiecutter.add_sphinx_docs %}
   - repo: local
     hooks:
       - id: generate-docs
@@ -59,6 +62,7 @@ repos:
         always_run: true
         pass_filenames: false
 
+{% endif %}
   - repo: https://github.com/streetsidesoftware/cspell-cli
     rev: v9.3.3
     hooks:
