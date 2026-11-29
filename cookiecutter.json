@@ -1,7 +1,8 @@
 {
   "project_name": "python3-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name |lower|replace('-', '_')|replace(' ', '_') }}",
-  "author": "Jared Cook",
+  "company": null,
+  "author": "Jared W. Cook",
   "email": "jcook3701+github@gmail.com",
   "version": "0.1.0",
   "timezone": [
@@ -34,8 +35,7 @@
   "copyright": "Copyright (c) {{ cookiecutter.__year_range }}, {{ cookiecutter.author }}",
   "description": "Description of Python3 project.",
   "python_version": [
-    "3.11",
-    "3.10"
+    "3.11"
   ],
   "__python": {
     "package_name": "{{ cookiecutter.project_slug }}",
@@ -45,46 +45,93 @@
       "cookiecutter",
       "template",
       "automation"
-    ]
+    ],
+    "black": true,
+    "bump_my_version": true,
+    "codespell": true,
+    "deptry": true,
+    "mypy": true,
+    "nutrimatic": true,
+    "pip_audit": true,
+    "pre_commit": true,
+    "pytest": true,
+    "ruff": true,
+    "tomllint": true,
+    "yamllint": true,
+    "bandit": true,
+    "pipdeptree": true,
+    "build": true,
+    "cookiecutter_project_upgrader": true,
+    "nameisok": true,
+    "project_name": "{{ cookiecutter.project_slug }}",
+    "cookiecutter": false,
+    "jinja2_cli": true,
+    "djlint": false,
+    "ansible": false
   },
   "ga_tracking": "G-C7PWLWSHB9",
   "github_org": null,
   "github_username": "jcook3701",
-  "github_io": "https://{{ cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
+  "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
   "twitter_username": "",
   "linkedin_usercode": "jared-cook-b3585a114",
   "buymeacoffee_username": "jcook3701",
-  "repo_url": "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+  "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
   "theme": [
+    "just-the-docs/just-the-docs@v0.12.0",
     "just-the-docs/just-the-docs@v0.11.0",
     "pmarsceill/just-the-docs",
     "carlosperate/jekyll-theme-rtd"
   ],
   "_hooks": {
     "post_gen_make_cmds": {
-      "install": true,
       "git-init": false,
       "pre-commit-init": false,
       "changelog": false,
-      "build-docs": false
+      "build-docs": false,
+      "python-install": true
     }
   },
   "template_type": [
     "python"
   ],
-  "_default_branch": "master",
+  "_default_branch": "main",
   "_is_sub_template": false,
-  "_copy_without_render": [
-    ".github/workflows/*"
-  ],
+  "_copy_without_render": [],
   "_jinja2_env_vars": {
     "lstrip_blocks": true,
     "trim_blocks": true
   },
   "_extensions": [
     "jinja2.ext.do",
-    "jinja2.ext.loopcontrols"
+    "jinja2.ext.loopcontrols",
+    "jinja2_time.TimeExtension",
+    "jinja2.ext.debug",
+    "cookiecutter_template_source.TemplateSourceExtension"
   ],
   "add_github_docs": true,
-  "add_sphinx_docs": true
+  "add_sphinx_docs": true,
+  "__gcc": {},
+  "__ruby": {
+    "jekyll": true
+  },
+  "__rust": {
+    "git_cliff": true
+  },
+  "__typescript": {},
+  "__ansible": {
+    "galaxy": false,
+    "lint": false,
+    "molecule": false
+  },
+  "__tools": {
+    "git": true,
+    "github": true,
+    "docker": false,
+    "podman": false
+  },
+  "_ros2": {},
+  "_is_template_generator": false,
+  "add_community_health_files": true,
+  "add_pre_commit": true
 }

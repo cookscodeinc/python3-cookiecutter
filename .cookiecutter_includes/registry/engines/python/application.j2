@@ -1,0 +1,30 @@
+{# SPDX-FileCopyrightText: Copyright (c) 2026, Jared W. Cook
+SPDX-License-Identifier: AGPL-3.0-or-later #}
+{% macro configure(ns) -%}
+    {%- for entry in ns.active_tools -%}
+        {%- set cfg = entry.config -%}
+        {%- if cfg.id == "nutrimatic-readme" -%}
+            {%- do cfg.update({"args": "build readme \"$(JEKYLL_DIR)\" \"$(README_FILE)\" --tmp-dir \"$(README_GEN_DIR)\" --jekyll-cmd 'printf \"%s\\n\" \"include: [README.md]\" \"markdown_ext: markdown\" > .readme-config.yml && bundle exec jekyll build --quiet --config _config.yml,.readme-config.yml'"}) -%}
+        {%- elif cfg.id == "tomllint-check" -%}
+            {%- do cfg.update({"custom_shell": "$(ACTIVATE) && find \"$(PROJECT_ROOT)\" -name '*.toml' ! -path \"$(VENV_DIR)/*\" -print0 | xargs -0 -r -n 1 $(TOMLLINT)"}) -%}
+        {%- elif cfg.id == "yamllint-check" -%}
+            {%- do cfg.update({"args": "."}) -%}
+        {%- elif cfg.id in ["black-check", "black-fix"] -%}
+            {%- do cfg.update({"args": ("--check --diff " if cfg.id == "black-check" else "") ~ "$(SRC_DIR) $(TEST_DIR)"}) -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endmacro %}
+
+{% macro actions() %}
+# Python application compatibility targets
+.PHONY: install run docs jinja2-lint-check
+install: python-install
+run:
+	$(AT)$(PYTHON) -m {{ cookiecutter.project_slug }} $(ARGS)
+{% if cookiecutter.add_github_docs or cookiecutter.add_sphinx_docs %}
+docs: build-docs
+{% else %}
+docs:
+	$(AT)echo "Documentation generation is disabled."
+{% endif %}
+{% endmacro %}
