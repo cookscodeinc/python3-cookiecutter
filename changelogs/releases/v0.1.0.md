@@ -9,6 +9,7 @@
 - Standardize CLA, changelog automation, and Dependabot
 - Reconcile Python project registry and documentation
 - Migrate repository configuration to cookscodeinc
+- Import shared spelling dictionary
 
 ### 🐛 Fixed
 
@@ -137,3 +138,6 @@ feat: migrate repository configuration to cookscodeinc
 - Merge pull request #16 from cookscodeinc/feat-005
 
 Preserve branch protections with dedicated CLA storage
+- Merge pull request #18 from cookscodeinc/feat-006
+
+feat: Centralize shared spelling and dependency updates
