@@ -108,3 +108,23 @@ SPDX-License-Identifier: {{ site.license }}
 4. Create separate repo to utilize cookiecutter 1.7 with custom json config in order to update pyproject.toml variables in 'config' variable.  
 
 -->
+
+## Local development
+
+With Docker and the Compose plugin installed, run:
+
+```bash
+make run
+```
+
+Open [http://localhost:4000/python3-cookiecutter/](http://localhost:4000/python3-cookiecutter/).
+The preview uses Ruby 3.3 in a container, mounts the site source read-only,
+and reloads the browser when files change. No host Ruby is required.
+The first image build installs the gems; the pinned remote theme requires
+network access. Existing Gemfile.lock dependencies are preserved. For a
+new site without a lockfile, gems are resolved inside the image.
+
+Press Ctrl+C to stop the server, or use `make stop` to remove its container
+and network. Stop one preview before starting another on the same ports.
+For native development with Ruby 3.3, use `make ruby-install` and
+`make jekyll-serve`.
