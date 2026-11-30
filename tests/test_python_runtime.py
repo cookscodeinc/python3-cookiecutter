@@ -8,6 +8,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+import yaml
 from cookiecutter.main import cookiecutter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,18 @@ def test_generated_python_project(
         workflow = (project / ".github/workflows/cla.yml").read_text()
         assert digest in workflow
         assert "CLA_AGREEMENT_BLOB_SHA" not in workflow
-        assert "/blob/main/cla/v2/agreement.md" in workflow
+        workflow = yaml.safe_load(workflow)
+        job = workflow["jobs"]["CLAAssistant"]
+        assert job["timeout-minutes"] == 5
+        steps = job["steps"]
+        assert (
+            steps[0]["env"]["AGREEMENT_BRANCH"]
+            == "${{ github.event.repository.default_branch }}"
+        )
+        assert steps[-1]["with"]["path-to-document"] == (
+            "https://github.com/${{ github.repository }}/blob/"
+            "${{ github.event.repository.default_branch }}/cla/v2/agreement.md"
+        )
         assert "myst-parser>=4.0" in config["project"]["optional-dependencies"]["docs"]
     else:
         assert not (project / "cla").exists()
