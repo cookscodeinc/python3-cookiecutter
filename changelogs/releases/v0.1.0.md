@@ -10,6 +10,7 @@
 - Reconcile Python project registry and documentation
 - Migrate repository configuration to cookscodeinc
 - Import shared spelling dictionary
+- Add containerized documentation preview
 
 ### 🐛 Fixed
 
