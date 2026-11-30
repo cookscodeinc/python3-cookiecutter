@@ -21,6 +21,7 @@
 - Complete CLA regression test type annotations
 - Correct documentation preview permissions
 - Standardize generated CLA workflow configuration
+- Update shared spelling dictionary
 
 ### 🧪 Tests
 
@@ -165,3 +166,6 @@ feat: Add containerized documentation preview
 - Merge pull request #23 from cookscodeinc/feat-009
 
 fix: standardize generated CLA workflow configuration
+- Merge pull request #25 from cookscodeinc/feat-010
+
+fix: update shared spelling dictionary
