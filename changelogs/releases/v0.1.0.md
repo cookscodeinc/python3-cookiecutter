@@ -19,6 +19,7 @@
 - Standardize Python runtime and README generation
 - Preserve branch protections with dedicated CLA storage
 - Complete CLA regression test type annotations
+- Correct documentation preview permissions
 
 ### 🧪 Tests
 
@@ -157,3 +158,6 @@ Promote protected CLA V2 storage
 - Merge pull request #20 from cookscodeinc/feat-007
 
 chore: Reconcile production branch history
+- Merge pull request #21 from cookscodeinc/feat-008
+
+feat: Add containerized documentation preview
