@@ -20,6 +20,7 @@
 - Preserve branch protections with dedicated CLA storage
 - Complete CLA regression test type annotations
 - Correct documentation preview permissions
+- Standardize generated CLA workflow configuration
 
 ### 🧪 Tests
 
@@ -161,3 +162,6 @@ chore: Reconcile production branch history
 - Merge pull request #21 from cookscodeinc/feat-008
 
 feat: Add containerized documentation preview
+- Merge pull request #23 from cookscodeinc/feat-009
+
+fix: standardize generated CLA workflow configuration
