@@ -130,3 +130,32 @@ Press Ctrl+C to stop the server, or use `make -C docs/jekyll stop` to remove its
 and network. Stop one preview before starting another on the same ports.
 For native development with Ruby 3.3, use `make -C docs/jekyll ruby-install` and
 `make -C docs/jekyll jekyll-serve`.
+
+
+## Reviewed release preparation
+
+New Python projects include the shared package verification tools and a
+read-only Release Preparation workflow. A production candidate contains
+the wheel, source distribution, complete release manifest and SHA-256
+checksums; the workflow never publishes to a registry.
+
+From a clean checkout with the development dependencies installed:
+
+```shell
+RELEASE_OUTPUT="$(mktemp -d)/candidate" make package-python
+```
+
+To propose a version change on a numbered feature branch, provide the
+verified published commit and version, then export a patch:
+
+```shell
+export RELEASE_BASELINE="<verified published commit>"
+export PUBLISHED_VERSION="<verified published version>"
+make release-plan
+RELEASE_OUTPUT="$(mktemp -d)/prepared" make release-prepare
+```
+
+The version selectors cover package metadata and the documentation that
+was generated. Direct publication, upload, tagging and version-bump commands
+are disabled in generated projects. Publication requires separate
+configuration and approval. The current build dependencies are not locked.
