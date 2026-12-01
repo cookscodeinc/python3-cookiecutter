@@ -22,6 +22,7 @@
 - Correct documentation preview permissions
 - Standardize generated CLA workflow configuration
 - Update shared spelling dictionary
+- Update shared spelling dictionary
 
 ### 🧪 Tests
 
@@ -167,5 +168,8 @@ feat: Add containerized documentation preview
 
 fix: standardize generated CLA workflow configuration
 - Merge pull request #25 from cookscodeinc/feat-010
+
+fix: update shared spelling dictionary
+- Merge pull request #27 from cookscodeinc/feat-011
 
 fix: update shared spelling dictionary

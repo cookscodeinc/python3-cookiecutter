@@ -148,3 +148,29 @@ new site without a lockfile, gems are resolved inside the image.</p>
 and network. Stop one preview before starting another on the same ports.
 For native development with Ruby 3.3, use <code class="language-plaintext highlighter-rouge">make -C docs/jekyll ruby-install</code> and
 <code class="language-plaintext highlighter-rouge">make -C docs/jekyll jekyll-serve</code>.</p>
+
+<h2 id="reviewed-release-preparation">Reviewed release preparation</h2>
+
+<p>New Python projects include the shared package verification tools and a
+read-only Release Preparation workflow. A production candidate contains
+the wheel, source distribution, complete release manifest and SHA-256
+checksums; the workflow never publishes to a registry.</p>
+
+<p>From a clean checkout with the development dependencies installed:</p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">RELEASE_OUTPUT</span><span class="o">=</span><span class="s2">"</span><span class="si">$(</span><span class="nb">mktemp</span> <span class="nt">-d</span><span class="si">)</span><span class="s2">/candidate"</span> make package-python
+</code></pre></div></div>
+
+<p>To propose a version change on a numbered feature branch, provide the
+verified published commit and version, then export a patch:</p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">RELEASE_BASELINE</span><span class="o">=</span><span class="s2">"&lt;verified published commit&gt;"</span>
+<span class="nb">export </span><span class="nv">PUBLISHED_VERSION</span><span class="o">=</span><span class="s2">"&lt;verified published version&gt;"</span>
+make release-plan
+<span class="nv">RELEASE_OUTPUT</span><span class="o">=</span><span class="s2">"</span><span class="si">$(</span><span class="nb">mktemp</span> <span class="nt">-d</span><span class="si">)</span><span class="s2">/prepared"</span> make release-prepare
+</code></pre></div></div>
+
+<p>The version selectors cover package metadata and the documentation that
+was generated. Direct publication, upload, tagging and version-bump commands
+are disabled in generated projects. Publication requires separate
+configuration and approval. The current build dependencies are not locked.</p>
