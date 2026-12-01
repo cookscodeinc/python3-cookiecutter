@@ -1,6 +1,10 @@
 {# SPDX-FileCopyrightText: Copyright (c) 2026, Jared W. Cook
 SPDX-License-Identifier: AGPL-3.0-or-later #}
 {% macro configure(ns) -%}
+    {%- set disabled = ["git-tag", "git-push", "github-release", "twine-test", "twine-publish", "bumpversion-patch", "bumpversion-minor", "bumpversion-major"] -%}
+    {%- for entry in ns.active_tools | list if entry.config.id in disabled -%}
+        {%- do ns.active_tools.remove(entry) -%}
+    {%- endfor -%}
     {%- for entry in ns.active_tools -%}
         {%- set cfg = entry.config -%}
         {%- if cfg.id == "nutrimatic-readme" -%}
@@ -9,8 +13,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later #}
             {%- do cfg.update({"custom_shell": "$(ACTIVATE) && find \"$(PROJECT_ROOT)\" -name '*.toml' ! -path \"$(VENV_DIR)/*\" -print0 | xargs -0 -r -n 1 $(TOMLLINT)"}) -%}
         {%- elif cfg.id == "yamllint-check" -%}
             {%- do cfg.update({"args": "."}) -%}
+        {%- elif cfg.id in ["mypy-check", "ruff-lint-check", "ruff-lint-fix", "ruff-format", "ruff-format-check"] -%}
+            {%- do cfg.update({"args": cfg.args ~ " scripts"}) -%}
         {%- elif cfg.id in ["black-check", "black-fix"] -%}
-            {%- do cfg.update({"args": ("--check --diff " if cfg.id == "black-check" else "") ~ "$(SRC_DIR) $(TEST_DIR)"}) -%}
+            {%- do cfg.update({"args": ("--check --diff " if cfg.id == "black-check" else "") ~ "$(SRC_DIR) $(TEST_DIR) scripts"}) -%}
         {%- endif -%}
     {%- endfor -%}
 {%- endmacro %}
@@ -27,4 +33,22 @@ docs: build-docs
 docs:
 	$(AT)echo "Documentation generation is disabled."
 {% endif %}
+
+# Reviewed release preparation; no publishing or direct version changes.
+.PHONY: release-plan release-prepare package-python release test-release
+.PHONY: publish publish-test git-release git-tag git-push github-release
+.PHONY: twine-test twine-publish bump-version-patch bumpversion-patch bumpversion-minor bumpversion-major
+release-plan:
+	$(AT)python3 scripts/release_plan.py --baseline "$$RELEASE_BASELINE" --published-version "$$PUBLISHED_VERSION" --current-version $(VERSION)
+release-prepare:
+	$(AT)test -n "$$RELEASE_OUTPUT"
+	$(AT)$(PYTHON) scripts/release_prepare.py --baseline "$$RELEASE_BASELINE" --published-version "$$PUBLISHED_VERSION" --current-version $(VERSION) --output "$$RELEASE_OUTPUT"
+package-python:
+	$(AT)test -n "$$RELEASE_OUTPUT"
+	$(AT)$(PYTHON) scripts/build_candidate.py --current-version $(VERSION) --output "$$RELEASE_OUTPUT"
+release: release-plan
+test-release: package-python
+publish publish-test git-release git-tag git-push github-release twine-test twine-publish bump-version-patch bumpversion-patch bumpversion-minor bumpversion-major:
+	$(AT)echo "Use reviewed release preparation. Direct publication and version changes are disabled."
+	$(AT)exit 1
 {% endmacro %}

@@ -30,6 +30,7 @@ from .changelogs import generate_cliff_changelog_dirs
 from .contribution import finalize_cla
 from .docs import generate_docs_templates
 from .make import get_make_cmds
+from .release import configure_documentation_versions
 from .scaffold import prepare_scaffold
 
 
@@ -54,5 +55,11 @@ def run_post_generation(
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     os.environ["COOKIECUTTER_HOOKS"] = "true"
     generate_docs_templates(context, template_sources=template_sources)
+    if (
+        not generator
+        and not context.get("_is_sub_template")
+        and context.get("template_type") == "python"
+    ):
+        configure_documentation_versions(Path.cwd(), str(context["version"]))
     for command in get_make_cmds(context):
         make(command)
