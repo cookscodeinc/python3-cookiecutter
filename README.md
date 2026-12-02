@@ -174,3 +174,11 @@ make release-plan
 was generated. Direct publication, upload, tagging and version-bump commands
 are disabled in generated projects. Publication requires separate
 configuration and approval. The current build dependencies are not locked.</p>
+
+<h2 id="generator-source-release-preparation">Generator source release preparation</h2>
+
+<p>The generator itself has a separate read-only source package workflow.
+Use <code class="language-plaintext highlighter-rouge">make release-plan</code>, <code class="language-plaintext highlighter-rouge">make release-prepare</code> and <code class="language-plaintext highlighter-rouge">make package-source</code>
+at the generator root. See <code class="language-plaintext highlighter-rouge">docs/release-cycle.md</code> in the generator
+repository for the exact baseline, output directory and checksum checks.
+This does not publish packages or modify a generated project’s version.</p>

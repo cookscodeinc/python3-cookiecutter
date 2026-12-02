@@ -11,6 +11,7 @@
 - Migrate repository configuration to cookscodeinc
 - Import shared spelling dictionary
 - Add containerized documentation preview
+- Generate reviewed Python release preparation
 
 ### 🐛 Fixed
 
@@ -173,3 +174,6 @@ fix: update shared spelling dictionary
 - Merge pull request #27 from cookscodeinc/feat-011
 
 fix: update shared spelling dictionary
+- Merge pull request #29 from cookscodeinc/feat-012
+
+feat: generate reviewed Python release preparation
