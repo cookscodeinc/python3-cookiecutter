@@ -12,6 +12,7 @@
 - Import shared spelling dictionary
 - Add containerized documentation preview
 - Generate reviewed Python release preparation
+- Add container development toolchain (#33)
 
 ### 🐛 Fixed
 
