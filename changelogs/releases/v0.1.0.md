@@ -12,7 +12,7 @@
 - Import shared spelling dictionary
 - Add containerized documentation preview
 - Generate reviewed Python release preparation
-- Prepare reviewed Python generator releases
+- Add container development toolchain (#33)
 
 ### 🐛 Fixed
 
@@ -25,6 +25,7 @@
 - Standardize generated CLA workflow configuration
 - Update shared spelling dictionary
 - Update shared spelling dictionary
+- Keep generated readme paths portable (#31)
 
 ### 🧪 Tests
 
