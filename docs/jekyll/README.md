@@ -159,3 +159,12 @@ The version selectors cover package metadata and the documentation that
 was generated. Direct publication, upload, tagging and version-bump commands
 are disabled in generated projects. Publication requires separate
 configuration and approval. The current build dependencies are not locked.
+
+
+## Generator source release preparation
+
+The generator itself has a separate read-only source package workflow.
+Use `make release-plan`, `make release-prepare` and `make package-source`
+at the generator root. See `docs/release-cycle.md` in the generator
+repository for the exact baseline, output directory and checksum checks.
+This does not publish packages or modify a generated project's version.
