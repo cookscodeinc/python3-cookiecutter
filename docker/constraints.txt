@@ -15,7 +15,7 @@ black==26.10.1
 boolean-py==5.0
 bracex==3.2.4
 build==1.6.1
-bump-my-version==1.8.4
+bump-my-version==1.8.7
 cachecontrol==0.15.0
 cairocffi==1.7.1
 cairosvg==2.9.1
