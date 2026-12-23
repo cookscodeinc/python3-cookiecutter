@@ -71,6 +71,22 @@ replace ```test-project``` or any of the other variables with real context confi
 * [Requirements]({{ site.github_io_url }}/manual/setup-guide/requirements)
 * [Installation guide]({{ site.github_io_url }}/manual/introduction/installation-guide)  
 
+### CLA check in generated projects
+
+A project generated with the `CLA` contribution model starts with two checks:
+
+- `.github/workflows/cla.yml` runs CLA Assistant on GitHub.
+- `.forgejo/workflows/cla.yml` applies the same rule on a Forgejo server. GitHub ignores it.
+
+The Forgejo check needs a runner with the label `docker` whose image has Python 3, and no settings.
+A server's runner can set `COOKSCODEINC_FORGEJO_URL` (the server's address as jobs reach it) and
+`COOKSCODEINC_CLA_ACCOUNTS` (its accounts and its own allowlist); the file describes both.
+
+Forgejo runs `.github/workflows` only while a project has no `.forgejo/workflows`. To run the other
+generated checks on Forgejo, copy them to `.forgejo/workflows`.
+
+Push the first commit to both `main` and `develop`, so that pull requests into either one are checked.
+
 ## 📚 Documentation
 
 The {{ site.title }} documentation is available at [docs]({{ site.github_io_url }}).  
