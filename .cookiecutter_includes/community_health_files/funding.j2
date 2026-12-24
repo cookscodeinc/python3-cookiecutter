@@ -30,5 +30,5 @@
 ---
 
 # github: ["{{ cookiecutter.github_username }}"]
-buy_me_a_coffee: "{{ cookiecutter.buymeacoffee_username }}"
+{% if cookiecutter.buymeacoffee_username %}buy_me_a_coffee: "{{ cookiecutter.buymeacoffee_username }}"{% endif %}
 {% endmacro %}

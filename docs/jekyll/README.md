@@ -1,6 +1,6 @@
 # {{ site.title }}
 
-[![License](https://img.shields.io/github/license/{{ site.github_username }}{{ site.baseurl }})](LICENSE.md)
+[![License](https://img.shields.io/github/license/{{ site.repository }})](LICENSE.md)
 
 **Author:** {{ site.author }}  
 **Version:** {{ site.version }}  
@@ -14,12 +14,12 @@ The **{{ site.title }}** depends on the following repositories for its documenta
 * [cookiecutter-cookiecutter](https://github.com/cookscodeinc/cookiecutter-cookiecutter) is the the parent repository for {{ site.title }}.  Updates from ```cookiecutter_project_upgrader``` are pulled from this repository.
 * [Github docs](https://github.com/cookscodeinc/github-docs-cookiecutter) cookiecutter template generation for Github Pages (Jekyll).
 * [Sphinx docs](https://github.com/cookscodeinc/sphinx-cookiecutter) cookiecutter template generation for Python Sphinx Documentation.
-* [Nutri-Matic](https://github.com/jcook3701/nutri-matic) cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
+* [Nutri-Matic](https://github.com/cookscodeinc/nutri-matic) cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 
 **Maintains:**  
 The **{{ site.title }}** is used to maintain the build and ci/cd structure for the following projects.  
 
-* **[Nutri-Matic](https://github.com/jcook3701/nutri-matic)** cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
+* **[Nutri-Matic](https://github.com/cookscodeinc/nutri-matic)** cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 
 ***
 
@@ -40,7 +40,7 @@ The **{{ site.title }}** is used to maintain the build and ci/cd structure for t
 ## Usage Examples
 
 **Example:** Pull from main branch.  
-**Note:** [Nutri-Matic](https://github.com/jcook3701/nutri-matic) is needed in active python environment.  
+**Note:** [Nutri-Matic](https://github.com/cookscodeinc/nutri-matic) is needed in active python environment.  
 
 1. Pull Project with cookiecutter command:  
 
