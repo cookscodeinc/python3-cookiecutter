@@ -95,3 +95,13 @@ def finalize_cla(context: dict[str, Any], root: Path) -> None:
         workflow.write_text(rendered, encoding="utf-8")
     else:
         seed(root, ".github/workflows/cla.yml", rendered)
+    # Forgejo reads .github/workflows only while .forgejo/workflows is missing, and
+    # cannot run the GitHub assistant, so the repository starts with its own check.
+    seed(
+        root,
+        ".forgejo/workflows/cla.yml",
+        env.from_string(
+            "{% import '.cookiecutter_includes/workflows/forgejo-cla.j2' "
+            "as cla with context %}{{ cla.create() }}"
+        ).render(),
+    )

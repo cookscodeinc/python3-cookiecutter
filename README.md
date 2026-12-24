@@ -86,6 +86,43 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
   <li><a href="https://cookscodeinc.github.io/python3-cookiecutter/manual/introduction/installation-guide">Installation guide</a></li>
 </ul>
 
+<h3 id="cla-check-in-generated-projects">CLA check in generated projects</h3>
+
+<p>A project generated with the <code class="language-plaintext highlighter-rouge">CLA</code> contribution model starts with two checks:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">.github/workflows/cla.yml</code> runs CLA Assistant on GitHub.</li>
+  <li><code class="language-plaintext highlighter-rouge">.forgejo/workflows/cla.yml</code> applies the same rule on a Forgejo server. GitHub ignores it.</li>
+</ul>
+
+<p>The Forgejo check needs a runner with the label <code class="language-plaintext highlighter-rouge">docker</code> whose image has Python 3, and no settings.
+A server’s runner can set <code class="language-plaintext highlighter-rouge">COOKSCODEINC_FORGEJO_URL</code> (the server’s address as jobs reach it) and
+<code class="language-plaintext highlighter-rouge">COOKSCODEINC_CLA_ACCOUNTS</code> (its accounts and its own allowlist); the file describes both.</p>
+
+<p>Forgejo runs <code class="language-plaintext highlighter-rouge">.github/workflows</code> only while a project has no <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>. To run the other
+generated checks on Forgejo, copy them to <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>, all except <code class="language-plaintext highlighter-rouge">cla.yml</code>: the copy would
+replace the Forgejo check, which has the same name. They need a runner with the labels they name
+(<code class="language-plaintext highlighter-rouge">ubuntu-latest</code>, <code class="language-plaintext highlighter-rouge">ubuntu-24.04</code>); leave out the Pages and release workflows, which only GitHub can run.</p>
+
+<p>Push the first commit to both <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>, so that pull requests into either one are checked.
+Require <code class="language-plaintext highlighter-rouge">cla / cla (pull_request)</code> in the branch protection of <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>; until then a red or
+waiting check does not stop a merge.</p>
+
+<p>To sign: read <code class="language-plaintext highlighter-rouge">cla/v2/agreement.md</code> and post its signing sentence as a comment on the pull request. Forgejo
+does not record that comment by itself: a maintainer checks it, adds the account name to
+<code class="language-plaintext highlighter-rouge">cla/v2/signatures.json</code> on the <code class="language-plaintext highlighter-rouge">cla-signatures</code> branch and runs this check again. The file has the form
+<code class="language-plaintext highlighter-rouge">{"signedContributors": [{"name": "account"}]}</code>.</p>
+
+<p>Account names on Forgejo and on GitHub are one list. A maintainer whose Forgejo name differs must be covered
+before that maintainer’s first push: set <code class="language-plaintext highlighter-rouge">COOKSCODEINC_CLA_ACCOUNTS</code> on the runner (<code class="language-plaintext highlighter-rouge">local</code> maps a Forgejo
+account to the name in the CLA files), or have the name added to <code class="language-plaintext highlighter-rouge">allowlist:</code> in <code class="language-plaintext highlighter-rouge">.github/workflows/cla.yml</code>,
+which lets the GitHub account of that name through too. That list is read from the branch the pull request goes
+into, so a pull request that adds its own author is refused. On a server where anybody can register, a name that
+is allowed or has signed can be taken by somebody else.</p>
+
+<p>An author whom Forgejo trusts to run workflows can change the check inside their own pull request: review
+<code class="language-plaintext highlighter-rouge">.forgejo/workflows/cla.yml</code> in every pull request that touches it.</p>
+
 <h2 id="-documentation">📚 Documentation</h2>
 
 <p>The python3-cookiecutter documentation is available at <a href="https://cookscodeinc.github.io/python3-cookiecutter">docs</a>.</p>

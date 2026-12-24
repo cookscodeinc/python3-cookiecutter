@@ -71,6 +71,41 @@ replace ```test-project``` or any of the other variables with real context confi
 * [Requirements]({{ site.github_io_url }}/manual/setup-guide/requirements)
 * [Installation guide]({{ site.github_io_url }}/manual/introduction/installation-guide)  
 
+### CLA check in generated projects
+
+A project generated with the `CLA` contribution model starts with two checks:
+
+- `.github/workflows/cla.yml` runs CLA Assistant on GitHub.
+- `.forgejo/workflows/cla.yml` applies the same rule on a Forgejo server. GitHub ignores it.
+
+The Forgejo check needs a runner with the label `docker` whose image has Python 3, and no settings.
+A server's runner can set `COOKSCODEINC_FORGEJO_URL` (the server's address as jobs reach it) and
+`COOKSCODEINC_CLA_ACCOUNTS` (its accounts and its own allowlist); the file describes both.
+
+Forgejo runs `.github/workflows` only while a project has no `.forgejo/workflows`. To run the other
+generated checks on Forgejo, copy them to `.forgejo/workflows`, all except `cla.yml`: the copy would
+replace the Forgejo check, which has the same name. They need a runner with the labels they name
+(`ubuntu-latest`, `ubuntu-24.04`); leave out the Pages and release workflows, which only GitHub can run.
+
+Push the first commit to both `main` and `develop`, so that pull requests into either one are checked.
+Require `cla / cla (pull_request)` in the branch protection of `main` and `develop`; until then a red or
+waiting check does not stop a merge.
+
+To sign: read `cla/v2/agreement.md` and post its signing sentence as a comment on the pull request. Forgejo
+does not record that comment by itself: a maintainer checks it, adds the account name to
+`cla/v2/signatures.json` on the `cla-signatures` branch and runs this check again. The file has the form
+`{"signedContributors": [{"name": "account"}]}`.
+
+Account names on Forgejo and on GitHub are one list. A maintainer whose Forgejo name differs must be covered
+before that maintainer's first push: set `COOKSCODEINC_CLA_ACCOUNTS` on the runner (`local` maps a Forgejo
+account to the name in the CLA files), or have the name added to `allowlist:` in `.github/workflows/cla.yml`,
+which lets the GitHub account of that name through too. That list is read from the branch the pull request goes
+into, so a pull request that adds its own author is refused. On a server where anybody can register, a name that
+is allowed or has signed can be taken by somebody else.
+
+An author whom Forgejo trusts to run workflows can change the check inside their own pull request: review
+`.forgejo/workflows/cla.yml` in every pull request that touches it.
+
 ## 📚 Documentation
 
 The {{ site.title }} documentation is available at [docs]({{ site.github_io_url }}).  
