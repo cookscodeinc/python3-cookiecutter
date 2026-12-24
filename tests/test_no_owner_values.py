@@ -62,6 +62,8 @@ def leaks(*roots: Path) -> list[str]:
             name = str(path.relative_to(root.parent))
             if ".git" in path.parts or "__pycache__" in path.parts:
                 continue
+            if ".egg-info" in name:
+                continue  # Written beside the hooks when this repository is installed.
             if any(value in name.casefold() for value in values):
                 found.append(name)
             if not path.is_file():
