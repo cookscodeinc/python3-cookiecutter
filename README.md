@@ -5,7 +5,7 @@
 -->
 <h1 id="python3-cookiecutter">python3-cookiecutter</h1>
 
-<p><a href="LICENSE.md"><img src="https://img.shields.io/github/license/jcook3701/python3-cookiecutter" alt="License" /></a></p>
+<p><a href="LICENSE.md"><img src="https://img.shields.io/github/license/cookscodeinc/python3-cookiecutter" alt="License" /></a></p>
 
 <p><strong>Author:</strong> Jared W. Cook<br />
 <strong>Version:</strong> 0.1.0</p>
@@ -20,14 +20,14 @@ The <strong>python3-cookiecutter</strong> depends on the following repositories 
   <li><a href="https://github.com/cookscodeinc/cookiecutter-cookiecutter">cookiecutter-cookiecutter</a> is the the parent repository for python3-cookiecutter.  Updates from <code class="language-plaintext highlighter-rouge">cookiecutter_project_upgrader</code> are pulled from this repository.</li>
   <li><a href="https://github.com/cookscodeinc/github-docs-cookiecutter">Github docs</a> cookiecutter template generation for Github Pages (Jekyll).</li>
   <li><a href="https://github.com/cookscodeinc/sphinx-cookiecutter">Sphinx docs</a> cookiecutter template generation for Python Sphinx Documentation.</li>
-  <li><a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</li>
+  <li><a href="https://github.com/cookscodeinc/nutri-matic">Nutri-Matic</a> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</li>
 </ul>
 
 <p><strong>Maintains:</strong><br />
 The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/cd structure for the following projects.</p>
 
 <ul>
-  <li><strong><a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a></strong> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</li>
+  <li><strong><a href="https://github.com/cookscodeinc/nutri-matic">Nutri-Matic</a></strong> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.</li>
 </ul>
 
 <hr />
@@ -51,7 +51,7 @@ The <strong>python3-cookiecutter</strong> is used to maintain the build and ci/c
 <h2 id="usage-examples">Usage Examples</h2>
 
 <p><strong>Example:</strong> Pull from main branch.<br />
-<strong>Note:</strong> <a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a> is needed in active python environment.</p>
+<strong>Note:</strong> <a href="https://github.com/cookscodeinc/nutri-matic">Nutri-Matic</a> is needed in active python environment.</p>
 
 <ol>
   <li>Pull Project with cookiecutter command:</li>
