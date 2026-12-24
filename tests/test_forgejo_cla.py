@@ -152,7 +152,7 @@ def test_covered_and_uncovered_authors(
     assert result.returncode == 1
     assert "-> stranger" in result.stdout
     assert "-> no account" in result.stdout
-    assert "Forgejo records no signature from a comment" in result.stdout
+    assert "post its signing sentence as a comment" in result.stdout
 
 
 def test_github_noreply_addresses(baked: Path, forgejo: ThreadingHTTPServer) -> None:
