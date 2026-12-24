@@ -33,6 +33,8 @@
 # Every commit in the pull request needs a known author who is on the CLA allowlist
 # (.github/workflows/cla.yml `allowlist:` on the base branch) or has signed
 # (cla/v2/signatures.json on the cla-signatures branch). Read-only; uses only the automatic job token.
+# To sign: read cla/v2/agreement.md. Forgejo records no signature from a comment; a maintainer adds the
+# account name to cla/v2/signatures.json on the cla-signatures branch and runs this check again.
 # It needs a runner with the label "docker" whose image has Python 3, and no settings.
 # A site may set these in its runner's job environment (runner.envs):
 #   COOKSCODEINC_FORGEJO_URL   Forgejo's address as jobs reach it, when that is not its public address.
@@ -118,6 +120,9 @@ jobs:
           print(f"{len(commits)} commit(s); allowlist={sorted(allowlist)}; signed={len(signed)}")
           if missing:
               print("Commits without a CLA:", *missing, sep="\n  ")
+              print("To sign: read cla/v2/agreement.md. Forgejo records no signature from a comment; "
+                    "a maintainer adds the account name to cla/v2/signatures.json on the cla-signatures "
+                    "branch and runs this check again.")
               sys.exit(1)
           print("CLA: every commit author is covered.")
           PY

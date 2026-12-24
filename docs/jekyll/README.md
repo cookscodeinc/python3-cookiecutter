@@ -83,9 +83,23 @@ A server's runner can set `COOKSCODEINC_FORGEJO_URL` (the server's address as jo
 `COOKSCODEINC_CLA_ACCOUNTS` (its accounts and its own allowlist); the file describes both.
 
 Forgejo runs `.github/workflows` only while a project has no `.forgejo/workflows`. To run the other
-generated checks on Forgejo, copy them to `.forgejo/workflows`.
+generated checks on Forgejo, copy them to `.forgejo/workflows`, all except `cla.yml`: the copy would
+replace the Forgejo check, which has the same name.
 
 Push the first commit to both `main` and `develop`, so that pull requests into either one are checked.
+Require `cla / cla (pull_request)` in the branch protection of `main` and `develop`; until then a red or
+waiting check does not stop a merge.
+
+To sign: read `cla/v2/agreement.md`. Forgejo records no signature from a comment; a maintainer adds the
+account name to `cla/v2/signatures.json` on the `cla-signatures` branch and runs this check again. The file
+has the form `{"signedContributors": [{"name": "account"}]}`.
+
+Account names on Forgejo and on GitHub are one list: a maintainer whose Forgejo name differs adds it to
+`allowlist:` in `.github/workflows/cla.yml`, and on a server where anybody can register, an allowlisted
+name can be taken by somebody else.
+
+An author whom Forgejo trusts to run workflows can change the check inside their own pull request: review
+`.forgejo/workflows/cla.yml` in every pull request that touches it.
 
 ## 📚 Documentation
 

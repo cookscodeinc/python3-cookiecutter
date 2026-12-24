@@ -100,9 +100,23 @@ A server’s runner can set <code class="language-plaintext highlighter-rouge">C
 <code class="language-plaintext highlighter-rouge">COOKSCODEINC_CLA_ACCOUNTS</code> (its accounts and its own allowlist); the file describes both.</p>
 
 <p>Forgejo runs <code class="language-plaintext highlighter-rouge">.github/workflows</code> only while a project has no <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>. To run the other
-generated checks on Forgejo, copy them to <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>.</p>
+generated checks on Forgejo, copy them to <code class="language-plaintext highlighter-rouge">.forgejo/workflows</code>, all except <code class="language-plaintext highlighter-rouge">cla.yml</code>: the copy would
+replace the Forgejo check, which has the same name.</p>
 
-<p>Push the first commit to both <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>, so that pull requests into either one are checked.</p>
+<p>Push the first commit to both <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>, so that pull requests into either one are checked.
+Require <code class="language-plaintext highlighter-rouge">cla / cla (pull_request)</code> in the branch protection of <code class="language-plaintext highlighter-rouge">main</code> and <code class="language-plaintext highlighter-rouge">develop</code>; until then a red or
+waiting check does not stop a merge.</p>
+
+<p>To sign: read <code class="language-plaintext highlighter-rouge">cla/v2/agreement.md</code>. Forgejo records no signature from a comment; a maintainer adds the
+account name to <code class="language-plaintext highlighter-rouge">cla/v2/signatures.json</code> on the <code class="language-plaintext highlighter-rouge">cla-signatures</code> branch and runs this check again. The file
+has the form <code class="language-plaintext highlighter-rouge">{"signedContributors": [{"name": "account"}]}</code>.</p>
+
+<p>Account names on Forgejo and on GitHub are one list: a maintainer whose Forgejo name differs adds it to
+<code class="language-plaintext highlighter-rouge">allowlist:</code> in <code class="language-plaintext highlighter-rouge">.github/workflows/cla.yml</code>, and on a server where anybody can register, an allowlisted
+name can be taken by somebody else.</p>
+
+<p>An author whom Forgejo trusts to run workflows can change the check inside their own pull request: review
+<code class="language-plaintext highlighter-rouge">.forgejo/workflows/cla.yml</code> in every pull request that touches it.</p>
 
 <h2 id="-documentation">📚 Documentation</h2>
 

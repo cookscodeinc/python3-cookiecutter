@@ -64,7 +64,9 @@ def forgejo(baked: Path) -> Iterator[ThreadingHTTPServer]:
             """Serve pull request commits and file contents; anything else is missing."""
             path, _, query = self.path.partition("?")
             body: object = None
-            if path == "/api/v1/repos/example/project/pulls/7/commits":
+            if self.headers["Authorization"] != "token job-token":
+                pass  # Like Forgejo: a private repository is missing without the token.
+            elif path == "/api/v1/repos/example/project/pulls/7/commits":
                 # Like Forgejo: a page holds at most the server's own maximum.
                 asked = {key: int(value) for key, value in parse_qsl(query)}
                 size = min(asked.get("limit", 30), PAGE_MAXIMUM)
@@ -75,7 +77,8 @@ def forgejo(baked: Path) -> Iterator[ThreadingHTTPServer]:
             elif path.endswith("/contents/cla/v2/signatures.json"):
                 assert query == "ref=cla-signatures"
                 body = server.signatures  # type: ignore[attr-defined]
-            self.send_response(404 if body is None else 200)
+            broken = server.broken and server.broken in query  # type: ignore[attr-defined]
+            self.send_response(500 if broken else 404 if body is None else 200)
             self.end_headers()
             if isinstance(body, str):
                 body = {"content": base64.b64encode(body.encode()).decode()}
@@ -84,6 +87,7 @@ def forgejo(baked: Path) -> Iterator[ThreadingHTTPServer]:
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.commits = []  # type: ignore[attr-defined]
     server.signatures = None  # type: ignore[attr-defined]
+    server.broken = None  # type: ignore[attr-defined]
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield server
     server.shutdown()
@@ -148,6 +152,19 @@ def test_covered_and_uncovered_authors(
     assert result.returncode == 1
     assert "-> stranger" in result.stdout
     assert "-> no account" in result.stdout
+    assert "Forgejo records no signature from a comment" in result.stdout
+
+
+def test_github_noreply_addresses(baked: Path, forgejo: ThreadingHTTPServer) -> None:
+    """A GitHub noreply address counts as the account in it, and no more than that."""
+    address = "1+{}@users.noreply.github.com"
+    forgejo.commits = [commit(None, address.format(owner(baked)))]  # type: ignore[attr-defined]
+    result = run_check(baked, forgejo)
+    assert result.returncode == 0, result.stdout
+    forgejo.commits = [commit(None, address.format("stranger"))]  # type: ignore[attr-defined]
+    result = run_check(baked, forgejo)
+    assert result.returncode == 1
+    assert "-> stranger" in result.stdout
 
 
 def test_signed_author(baked: Path, forgejo: ThreadingHTTPServer) -> None:
@@ -178,6 +195,18 @@ def test_every_page_of_commits_is_checked(
     result = run_check(baked, forgejo)
     assert result.returncode == 1
     assert "found no commits" in result.stderr
+
+
+def test_server_error_is_not_the_last_page(
+    baked: Path, forgejo: ThreadingHTTPServer
+) -> None:
+    """A page that Forgejo cannot serve fails the check instead of ending the list."""
+    forgejo.commits = [commit(owner(baked))] * 60  # type: ignore[attr-defined]
+    assert run_check(baked, forgejo).returncode == 0
+    forgejo.broken = "page=2"  # type: ignore[attr-defined]
+    result = run_check(baked, forgejo)
+    assert result.returncode != 0
+    assert "HTTP Error 500" in result.stderr
 
 
 def test_site_settings_add_to_the_repository_allowlist(
