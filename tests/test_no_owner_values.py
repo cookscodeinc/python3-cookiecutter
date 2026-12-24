@@ -10,6 +10,8 @@ docs/cookiecutter_input.json, the recorded answers this repository itself was ma
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -124,3 +126,22 @@ def test_records_hold_no_folder_of_a_machine() -> None:
 def test_the_check_finds_the_owner() -> None:
     """The check is not empty: this repository's own package data names its owner."""
     assert leaks(ROOT / "pyproject.toml")
+
+
+@pytest.mark.parametrize("coffee", ["", "robin-coffee"])
+def test_funding_files_with_and_without_a_name(tmp_path: Path, coffee: str) -> None:
+    """Both files end in one line end, so the project's own checks pass from the start."""
+    project = bake(tmp_path, {**CUSTOMER, "buymeacoffee_username": coffee})
+    for name in (".github/FUNDING.yml", ".github/SUPPORT.md"):
+        text = (project / name).read_text()
+        assert text.endswith("\n") and not text.endswith("\n\n"), name
+        assert ("robin-coffee" in text) == bool(coffee), name
+    # As the generated lint-check runs it.
+    lint = subprocess.run(
+        [sys.executable, "-m", "yamllint", ".github/FUNDING.yml"],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert lint.returncode == 0, lint.stdout + lint.stderr
