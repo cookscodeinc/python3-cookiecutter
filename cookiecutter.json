@@ -2,8 +2,8 @@
   "project_name": "python3-cookiecutter",
   "project_slug": "{{ cookiecutter.project_name |lower|replace('-', '_')|replace(' ', '_') }}",
   "company": null,
-  "author": "Jared W. Cook",
-  "email": "jcook3701+github@gmail.com",
+  "author": "Example Author",
+  "email": "author@example.com",
   "version": "0.1.0",
   "timezone": [
     "America/Los_Angeles"
@@ -69,13 +69,13 @@
     "djlint": false,
     "ansible": false
   },
-  "ga_tracking": "G-C7PWLWSHB9",
+  "ga_tracking": "",
   "github_org": null,
-  "github_username": "jcook3701",
+  "github_username": "example-owner",
   "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
   "twitter_username": "",
-  "linkedin_usercode": "jared-cook-b3585a114",
-  "buymeacoffee_username": "jcook3701",
+  "linkedin_usercode": "",
+  "buymeacoffee_username": "",
   "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
   "theme": [
     "just-the-docs/just-the-docs@v0.12.0",
