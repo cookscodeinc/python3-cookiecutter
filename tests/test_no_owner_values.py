@@ -9,7 +9,6 @@ docs/cookiecutter_input.json, the recorded answers this repository itself was ma
 """
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -50,7 +49,8 @@ def owner_values() -> tuple[str, set[str]]:
     """The owner's name, and every value that must not reach anybody else's project."""
     answers = json.loads((ROOT / RECORDS[0]).read_text())
     values = {str(answers[key]).casefold() for key in PERSONAL}
-    values.add(re.split(r"[+@]", answers["email"].casefold())[0])
+    if "+" in answers["email"]:  # a personal mailbox; a role address such as contact@ names nobody
+        values.add(answers["email"].casefold().split("+")[0])
     assert all(len(value) > 5 for value in values), "a recorded answer is missing"
     return answers["author"].casefold(), values
 
