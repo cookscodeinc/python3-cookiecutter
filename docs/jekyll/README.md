@@ -130,6 +130,8 @@ If you're interested in contributing to the {{ site.title }} project:
 This project is licensed under the **{{ site.license }} License**.  
 See the [LICENSE]({{ site.repo_blob }}/LICENSE.md) file for the full license text.  
 
+This code is also available under a commercial licence from Cook's Code, Inc.: contact@cookscodeinc.com.  
+
 SPDX-License-Identifier: {{ site.license }}
 
 ***

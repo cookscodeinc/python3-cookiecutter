@@ -42,3 +42,18 @@ def test_bake_with_custom_name(cookies: Cookies) -> None:
     assert result.exception is None
     assert result.project_path.is_dir()
     assert result.project_path.name == "test_project"
+
+
+def test_commercial_licence_choice(cookies: Cookies) -> None:
+    """The commercial choice generates; README and LICENSE.md name the same licence."""
+    result = cookies.bake(
+        extra_context={
+            "license": "LicenseRef-CooksCodeInc-Source-Code-Commercial",
+        }
+    )
+    assert result.exit_code == 0, result.exception
+    root = result.project_path
+    licence = "Cook's Code, Inc. Source Code Commercial Licence"
+    assert licence in (root / "LICENSE.md").read_text(encoding="utf-8")[:200]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert f"licensed under the **{licence}**" in readme

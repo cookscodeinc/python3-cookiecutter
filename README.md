@@ -151,6 +151,8 @@ is allowed or has signed can be taken by somebody else.</p>
 <p>This project is licensed under the <strong>AGPL-3.0-or-later License</strong>.<br />
 See the <a href="https://github.com/cookscodeinc/python3-cookiecutter/blob/main/LICENSE.md">LICENSE</a> file for the full license text.</p>
 
+<p>This code is also available under a commercial licence from Cook's Code, Inc.: contact@cookscodeinc.com.</p>
+
 <p>SPDX-License-Identifier: AGPL-3.0-or-later</p>
 
 <hr />
