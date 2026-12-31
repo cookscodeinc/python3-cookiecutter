@@ -1,0 +1,17 @@
+{
+  "candidate_adapter": {
+    "kind": "python",
+    "package": {{ cookiecutter.project_slug | lower | replace("-", "_") | replace(".", "_") | tojson }}
+  },
+  "required_pr_checks": ["Code Tests", "Dependency Check", "Format Check", "Lint Check", "Security Audit", "Spellcheck", "Typecheck"{% if cookiecutter.contribution_model == "CLA" %}, "CLAAssistant"{% endif %}],
+  "required_push_workflows": [
+    ".github/workflows/dependency-check.yml",
+    ".github/workflows/format-check.yml",
+    ".github/workflows/lint-check.yml",
+    ".github/workflows/security-audit.yml",
+    ".github/workflows/spellcheck.yml",
+    ".github/workflows/tests.yml",
+    ".github/workflows/typecheck.yml",
+    ".github/workflows/release-preparation.yml"
+  ]
+}

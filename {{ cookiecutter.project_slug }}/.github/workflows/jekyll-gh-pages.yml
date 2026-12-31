@@ -1,0 +1,4 @@
+{% if cookiecutter.add_github_docs %}
+{% import '.cookiecutter_includes/workflows/__init__.j2' as workflows_macro with context %}
+{{- workflows_macro.jekyll_gh_pages.create() | replace('python-version: "3.11"', 'python-version: "' ~ cookiecutter.python_version ~ '"') -}}
+{% endif %}
